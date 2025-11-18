@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=scr, initial-scale=1.0">
+    <title>Exercício do Caixa Eletrônico</title>
+</head>
+<body>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        h4 {
+            color: #34495e;
+        }
+    </style>
+    <h1>Exercício do Caixa Eletrônico</h1>
+    <h4>Grupo: Fernando, Leonardo e Mateus Munhoz</h4>
+    <script>
+        let valorReal = Number(prompt("Digite um valor em reais:"));
+        let valorInicial = valorReal;
+        let valorCem = 0;
+        let valorCinquenta = 0;
+        let valorVinte = 0;
+        let valorDez = 0;
+        let valorCinco = 0;
+        let valorDois = 0;
+        let valorUm = 0;
+
+        while(valorReal >0){
+            if(valorReal >= 100){
+                valorCem++;
+                valorReal -= 100;
+            } else if(valorReal >= 50){
+                valorCinquenta++;
+                valorReal -= 50;
+            } else if(valorReal >= 20){
+                valorVinte++;
+                valorReal -= 20;
+            } else if(valorReal >= 10){
+                valorDez++;
+                valorReal -= 10;
+            } else if(valorReal >= 5){
+                valorCinco++;
+                valorReal -= 5;
+            } else if(valorReal >= 2){
+                valorDois++;
+                valorReal -= 2;
+            } else {
+                valorUm++;
+                valorReal -= 1;
+            }
+        }
+        document.body.innerHTML += `<h4>Notas necessária para R$ ${valorInicial}</h4>
+        <p>R$ 100: ${valorCem}</p>
+        <p>R$ 50: ${valorCinquenta}</p>
+        <p>R$ 20: ${valorVinte}</p>
+        <p>R$ 10: ${valorDez}</p>
+        <p>R$ 5: ${valorCinco}</p>
+        <p>R$ 2: ${valorDois}</p>
+        <p>R$ 1: ${valorUm}</p>`;
+    </script>
+</body>
+</html>
